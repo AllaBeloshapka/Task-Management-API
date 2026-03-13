@@ -1,0 +1,14 @@
+package com.example.task_management_api.repository;
+
+import com.example.task_management_api.entity.Task;
+import com.example.task_management_api.entity.TaskStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface TaskRepository extends JpaRepository<Task, Long> {
+    //Поиск по статусу
+    List<Task> findByStatus(TaskStatus status);
+    //Поиск по слову
+    List<Task> findByTitleContainingIgnoreCase(String keyword);
+}
